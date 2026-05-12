@@ -1,0 +1,120 @@
+# Supplementary Material S1 - Configuration
+# Centralized hyperparameters and analytical settings
+
+# =============================================================================
+# Data paths (configure for your local environment)
+# =============================================================================
+data:
+  # Primary near-miss dataset (8,979 records, 27 sites, 2017-2021)
+  # NOTE: Original data subject to NDA with a major Korean construction firm.
+  # Researchers should substitute their own data following the schema in
+  # docs/DATA_SCHEMA.md.
+  raw_csv: "./data/nearmiss_records.csv"
+  
+  # KOSHA national reference data (200,886 records, 2017-2023)
+  # Publicly available from:
+  # https://portal.kosha.or.kr/archive/indus-acc-statis/indus-status-data
+  kosha_csv: "./data/KOSHA_construction_2017_2023.csv"
+  
+  # Output directory for results
+  output_dir: "./outputs"
+
+# =============================================================================
+# Lifecycle phase partitioning (Section 3.2)
+# =============================================================================
+phases:
+  # Boundaries: structural [0, 40), finishing [40, 70), completion [70, 100]
+  boundaries: [0, 40, 70, 100]
+  labels: ["structural", "finishing", "completion"]
+
+# =============================================================================
+# Target consolidation (Section 3.3, Appendix A)
+# =============================================================================
+targets:
+  Y1:  # Accident type: 14 original -> 8 consolidated
+    name: "accident_type"
+    n_classes: 8
+    mapping_file: "./configs/Y1_mapping.json"
+  Y2:  # Causative agent: 15 original -> 8 consolidated
+    name: "causative_agent"
+    n_classes: 8
+    mapping_file: "./configs/Y2_mapping.json"
+  Y3:  # Injured body part: 15 original -> 7 consolidated
+    name: "injured_body_part"
+    n_classes: 7
+    mapping_file: "./configs/Y3_mapping.json"
+
+# =============================================================================
+# XGBoost hyperparameters (Section 3.4.2)
+# Finalized after grid search; stable-range midpoint values used as fixed
+# settings in the main analysis.
+# =============================================================================
+xgboost:
+  n_estimators: 125          # grid range 100-150, midpoint
+  max_depth: 5
+  learning_rate: 0.175        # grid range 0.15-0.20, midpoint
+  subsample: 0.8
+  colsample_bytree: 0.8
+  tree_method: "hist"
+  random_state: 42
+  # objective is set programmatically depending on multi-class vs binary
+
+# Baseline algorithms (Section 3.4.3, Table 2)
+# All baselines use identical settings above for fair comparison
+lightgbm:
+  n_estimators: 125
+  max_depth: 5
+  learning_rate: 0.175
+  random_state: 42
+
+stacking:
+  # Logistic Regression as meta-learner
+  meta_max_iter: 500
+  cv_folds: 3
+
+# =============================================================================
+# Cross-validation (Section 3.4 / 4.1)
+# =============================================================================
+cv:
+  n_splits: 3                # 3-fold stratified
+  shuffle: true
+  random_state: 42
+
+# =============================================================================
+# Binary high-risk classifier (Section 3.5)
+# Optuna hyperparameter search
+# =============================================================================
+binary:
+  optuna_n_trials: 30
+  optuna_sampler: "TPE"
+  optuna_random_state: 42
+  # Search ranges
+  search_space:
+    n_estimators: [80, 200]
+    max_depth: [3, 8]
+    learning_rate: [0.05, 0.30]
+    subsample: [0.6, 1.0]
+    colsample_bytree: [0.6, 1.0]
+    min_child_weight: [1, 10]
+
+# =============================================================================
+# SHAP reliability validation protocol (Section 3.7)
+# =============================================================================
+shap_validation:
+  bootstrap:
+    n_resamples: 40
+    random_state: 42
+  permutation:
+    n_repeats: 15
+    scoring: "f1_weighted"
+    random_state: 42
+  binary_multiclass:
+    top_k: 5
+
+# =============================================================================
+# External validation against KOSHA (Section 3.8 / 4.9)
+# =============================================================================
+external_validation:
+  primary_period: [2017, 2018]    # same-period comparison
+  full_period: [2017, 2023]       # full-period comparison
+  top_k_overlap: 5

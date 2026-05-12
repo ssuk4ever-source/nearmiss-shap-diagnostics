@@ -1,0 +1,110 @@
+{
+  "_metadata": {
+    "target": "Y1_accident_type",
+    "description": "Accident type (발생형태) mapping rules: 14 original categories from study sample / 24 from KOSHA → 8 consolidated classes",
+    "reference": "Manuscript Appendix A.1 (Table A1); Supplementary Material S1",
+    "validation": "Two-expert consensus + KOSHA OSHRI cross-validation; see Appendix A.4",
+    "min_post_consolidation_size": 89,
+    "korean_term_preserved": "발생형태 (balsaeng-hyeongtae)"
+  },
+  "fall_slip": {
+    "consolidated_name": "Fall / slip",
+    "study_sample_original_categories": {
+      "Slip (넘어짐)": 3941,
+      "Fall (떨어짐)": 827
+    },
+    "kosha_aligned_categories": [
+      "떨어짐 (Fall)",
+      "넘어짐 (Slip)"
+    ],
+    "total_count_in_study": 4768
+  },
+  "cut_puncture": {
+    "consolidated_name": "Cut / puncture",
+    "study_sample_original_categories": {
+      "Cut/Puncture (절단·베임·찔림)": 1124
+    },
+    "kosha_aligned_categories": [
+      "절단·베임·찔림 (Cut/Puncture/Laceration)"
+    ],
+    "total_count_in_study": 1124
+  },
+  "collision_entrapment": {
+    "consolidated_name": "Collision / entrapment",
+    "study_sample_original_categories": {
+      "Collision (부딪힘)": 814,
+      "Collision-contact (접촉)": 5,
+      "Entrapment (끼임)": 299
+    },
+    "kosha_aligned_categories": [
+      "부딪힘 (Struck-against)",
+      "끼임 (Caught-in)"
+    ],
+    "total_count_in_study": 1113
+  },
+  "falling_flying_object": {
+    "consolidated_name": "Falling / flying object",
+    "study_sample_original_categories": {
+      "Falling/Flying object (맞음)": 799
+    },
+    "kosha_aligned_categories": [
+      "맞음 (Struck-by-object)"
+    ],
+    "total_count_in_study": 799
+  },
+  "other": {
+    "consolidated_name": "Other",
+    "study_sample_original_categories": {
+      "Other (기타)": 676
+    },
+    "kosha_aligned_categories": [
+      "기타 (Other)",
+      "분류불능 (Unclassifiable)",
+      "사업장외 교통사고 (Off-site traffic accidents)",
+      "무리한 동작 (Unbalanced/forceful motion)",
+      "폭력행위 (Violence)"
+    ],
+    "total_count_in_study": 676
+  },
+  "fire_explosion": {
+    "consolidated_name": "Fire / explosion",
+    "study_sample_original_categories": {
+      "Fire (화재)": 203,
+      "Explosion/Rupture (폭발·파열)": 28
+    },
+    "kosha_aligned_categories": [
+      "화재 (Fire)",
+      "폭발·파열 (Explosion/Rupture)"
+    ],
+    "total_count_in_study": 231
+  },
+  "electrical_chemical_health": {
+    "consolidated_name": "Electrical / chemical / health",
+    "study_sample_original_categories": {
+      "Electrocution (감전)": 129,
+      "Asphyxiation/Poisoning (질식·중독)": 14,
+      "Health disorder/Personal illness (건강장해·개인질병)": 36
+    },
+    "kosha_aligned_categories": [
+      "감전 (Electrocution)",
+      "유해물질 누출·접촉 (Chemical leak/contact)",
+      "이상온도 접촉 (Abnormal-temperature contact)",
+      "산소결핍 (Oxygen deficiency)",
+      "익사 (Drowning)",
+      "직업성질병 (Occupational disease)"
+    ],
+    "total_count_in_study": 179
+  },
+  "structural_collapse": {
+    "consolidated_name": "Structural collapse",
+    "study_sample_original_categories": {
+      "Collapse/Cave-in (붕괴)": 61,
+      "Equipment overturn (전도)": 28
+    },
+    "kosha_aligned_categories": [
+      "무너짐 (Collapse)",
+      "깔림·뒤집힘 (Crushing/Overturning)"
+    ],
+    "total_count_in_study": 89
+  }
+}

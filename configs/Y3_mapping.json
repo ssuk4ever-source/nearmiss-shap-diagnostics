@@ -1,0 +1,75 @@
+{
+  "_metadata": {
+    "target": "Y3_injured_body_part",
+    "description": "Injured body part (상해부위) mapping rules: 15 original categories → 7 consolidated classes",
+    "reference": "Manuscript Appendix A.3 (Table A3); WHO ICD-10 Body Region Classification",
+    "anatomical_principle": "Standard anatomical classification (WHO ICD-10)",
+    "min_post_consolidation_size": 87,
+    "korean_term_preserved": "상해부위 (sanghae-buwi)"
+  },
+  "lower_limb": {
+    "consolidated_name": "Lower limb",
+    "study_sample_original_categories": {
+      "Leg (다리)": 1902,
+      "Foot (발)": 1596
+    },
+    "icd10_region": "S70-S99 (Injuries to the lower limb)",
+    "total_count_in_study": 3498
+  },
+  "property_damage": {
+    "consolidated_name": "Property damage",
+    "study_sample_original_categories": {
+      "Property damage (물적피해)": 1873
+    },
+    "note": "Special KOSHA reporting category, preserved separately (no anatomical injury)",
+    "total_count_in_study": 1873
+  },
+  "upper_limb": {
+    "consolidated_name": "Upper limb",
+    "study_sample_original_categories": {
+      "Arm (팔)": 435,
+      "Hand (손)": 427,
+      "Shoulder (어깨)": 191
+    },
+    "icd10_region": "S40-S69 (Injuries to the upper limb, including shoulder)",
+    "total_count_in_study": 1053
+  },
+  "head_neck": {
+    "consolidated_name": "Head / Neck",
+    "study_sample_original_categories": {
+      "Head (머리)": 622,
+      "Face (얼굴)": 184,
+      "Eye (눈)": 109,
+      "Neck (목)": 22
+    },
+    "icd10_region": "S00-S19 (Injuries to the head and neck)",
+    "total_count_in_study": 937
+  },
+  "whole_body": {
+    "consolidated_name": "Whole body",
+    "study_sample_original_categories": {
+      "Whole body (two or more parts) (전신)": 843
+    },
+    "note": "Multiple-part injuries spanning two or more body regions",
+    "total_count_in_study": 843
+  },
+  "unclassified": {
+    "consolidated_name": "Unclassified",
+    "study_sample_original_categories": {
+      "Unclassified (분류불능)": 688
+    },
+    "note": "Special KOSHA reporting category, preserved separately",
+    "total_count_in_study": 688
+  },
+  "trunk": {
+    "consolidated_name": "Trunk",
+    "study_sample_original_categories": {
+      "Chest (가슴)": 40,
+      "Back (등)": 28,
+      "Spine (척추)": 19
+    },
+    "icd10_region": "S20-S39 (Injuries to the thorax, abdomen, lower back, and spine)",
+    "note": "Small class (87 records) consolidated to maintain anatomical semantic unit",
+    "total_count_in_study": 87
+  }
+}

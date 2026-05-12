@@ -1,0 +1,88 @@
+{
+  "_metadata": {
+    "target": "Y2_causative_agent",
+    "description": "Causative agent (기인물) mapping rules: 15 original categories → 8 consolidated classes",
+    "reference": "Manuscript Appendix A.2 (Table A2)",
+    "consolidation_principle": "Group causative agents to which the same safety management intervention is applicable",
+    "min_post_consolidation_size": 26,
+    "korean_term_preserved": "기인물 (giinmul)"
+  },
+  "working_surface_passage": {
+    "consolidated_name": "Working surface / passage",
+    "study_sample_original_categories": {
+      "Ladder/Stairs/Walkway (사다리·계단·통로)": 1596,
+      "Opening (개구부)": 461,
+      "Edge (단부)": 406
+    },
+    "common_intervention_examples": [
+      "Fall-prevention railings (안전난간)",
+      "Opening covers (개구부 덮개)",
+      "Safety harness anchor facilities (안전대 걸이설비)"
+    ],
+    "total_count_in_study": 2463
+  },
+  "other": {
+    "consolidated_name": "Other",
+    "study_sample_original_categories": {
+      "Other (기타)": 2330
+    },
+    "total_count_in_study": 2330
+  },
+  "materials_loads": {
+    "consolidated_name": "Materials / Loads",
+    "study_sample_original_categories": {
+      "Falling object/Load/Material (낙하물·자재·중량물)": 2257
+    },
+    "common_intervention_examples": [
+      "Load-securing checklists",
+      "Hoisting path planning",
+      "Personal protective equipment (PPE) - hard hats"
+    ],
+    "total_count_in_study": 2257
+  },
+  "temporary_structures": {
+    "consolidated_name": "Temporary structures",
+    "study_sample_original_categories": {
+      "Scaffold (비계)": 337,
+      "B/T, Horse scaffold (이동식·말비계)": 236,
+      "Formwork shoring (거푸집·동바리)": 287,
+      "Earth-retaining wall (흙막이)": 46
+    },
+    "common_intervention_examples": [
+      "Temporary-structure inspection checklists",
+      "Dismantling-work plans"
+    ],
+    "total_count_in_study": 906
+  },
+  "construction_equipment": {
+    "consolidated_name": "Construction equipment",
+    "study_sample_original_categories": {
+      "Construction equipment (건설장비)": 432
+    },
+    "total_count_in_study": 432
+  },
+  "tools_facilities": {
+    "consolidated_name": "Tools / Facilities",
+    "study_sample_original_categories": {
+      "Hand tools (powered/manual) (수공구·전동공구)": 190,
+      "Mechanical/Electrical facilities (기계·전기설비)": 184
+    },
+    "total_count_in_study": 374
+  },
+  "hazardous_materials_energy": {
+    "consolidated_name": "Hazardous materials / Energy",
+    "study_sample_original_categories": {
+      "Welding/Open flame/Flammable materials (용접·화기·인화물)": 154,
+      "Hazardous materials/Chemicals (유해물질·화학물질)": 37
+    },
+    "total_count_in_study": 191
+  },
+  "environmental_factors": {
+    "consolidated_name": "Environmental factors",
+    "study_sample_original_categories": {
+      "Noise/Vibration/Illumination (소음·진동·조도)": 26
+    },
+    "note": "Small class (26 records) preserved separately to maintain alignment with KOSHA classification.",
+    "total_count_in_study": 26
+  }
+}
